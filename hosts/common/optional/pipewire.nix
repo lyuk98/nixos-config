@@ -18,7 +18,7 @@
     pulse.enable = true;
   };
 
-  # Enable JACK emulation with nix-ld, as services.pipewire.jack.enable is deprecated
-  # due to its modification to LD_LIBRARY_PATH
+  # Enable JACK emulation
+  environment.systemPackages = [ pkgs.pipewire.jack ];
   programs.nix-ld.libraries = [ pkgs.pipewire.jack ];
 }
