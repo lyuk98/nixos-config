@@ -8,7 +8,7 @@
           wheelNeedsPassword = true;
 
           # Make sudo an alias only if Sudo (and its Rust variant) is not enabled
-          enableSudoAlias = lib.mkDefault (!config.security.sudo.enable && !config.security.sudo.enable);
+          enableSudoAlias = lib.mkDefault (!config.security.sudo.enable && !config.security.sudo-rs.enable);
         }
         // (lib.optionalAttrs (lib.versionAtLeast lib.trivial.release "26.11") {
           # Enable run0
