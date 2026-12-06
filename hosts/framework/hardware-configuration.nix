@@ -78,6 +78,12 @@
     }
   ];
 
+  hardware.nvidia.prime = {
+    # Specify PCI bus IDs for PRIME configuration
+    intelBusId = "PCI:0@0:2:0";
+    nvidiaBusId = "PCI:86@0:0:0";
+  };
+
   # Enable Framework Laptop 13-specific audio enhancement
   hardware.framework.laptop13.audioEnhancement.enable = true;
 

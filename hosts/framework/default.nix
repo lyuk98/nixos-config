@@ -7,6 +7,8 @@
 {
   imports = [
     inputs.hardware.nixosModules.framework-12th-gen-intel
+    "${inputs.hardware}/common/gpu/nvidia/blackwell"
+
     ./hardware-configuration.nix
     ./topology.nix
 
@@ -24,6 +26,7 @@
     ../common/optional/linux-latest.nix
     ../common/optional/nh.nix
     ../common/optional/nix-topology/tailscale/admin.nix
+    ../common/optional/nvidia.nix
     ../common/optional/pipewire.nix
     ../common/optional/plymouth.nix
     ../common/optional/podman.nix
@@ -64,6 +67,9 @@
       '';
     };
   };
+
+  # Add "modesetting" video driver for Intel iGPU
+  services.xserver.videoDrivers = [ "modesetting" ];
 
   # Temporarily disable DNSSEC to avoid connection issues with Proton VPN
   services.resolved.settings.Resolve.DNSSEC = lib.mkForce false;
