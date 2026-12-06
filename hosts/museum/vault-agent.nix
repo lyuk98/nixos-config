@@ -13,12 +13,10 @@
   ];
 
   # Allow unfree package (Vault)
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "vault"
-      "vault-bin"
-    ];
+  nixpkgs.config.allowUnfreePackages = [
+    "vault"
+    "vault-bin"
+  ];
 
   detsys.vaultAgent = {
     defaultAgentConfig = {

@@ -19,12 +19,10 @@
   };
 
   # Allow unfree package for Vault
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "vault"
-      "vault-bin"
-    ];
+  nixpkgs.config.allowUnfreePackages = [
+    "vault"
+    "vault-bin"
+  ];
 
   services.vault = {
     # Enable Vault daemon

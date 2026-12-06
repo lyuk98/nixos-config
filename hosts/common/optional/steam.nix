@@ -1,12 +1,10 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   # Allow unfree packages for Steam
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "steam"
-      "steam-unwrapped"
-    ];
+  nixpkgs.config.allowUnfreePackages = [
+    "steam"
+    "steam-unwrapped"
+  ];
 
   programs.steam = {
     # Enable Steam
