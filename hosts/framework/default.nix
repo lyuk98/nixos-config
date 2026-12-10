@@ -35,6 +35,7 @@
     ../common/optional/speech-dispatcher.nix
     ../common/optional/steam.nix
     ../common/optional/system-connections.nix
+    ../common/optional/thermald.nix
     ../common/optional/tpm2.nix
     ../common/optional/uutils.nix
     ../common/optional/virtualbox.nix
