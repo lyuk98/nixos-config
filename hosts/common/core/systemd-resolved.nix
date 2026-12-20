@@ -26,19 +26,14 @@ in
   services.resolved = {
     # Enable systemd-resolved
     enable = true;
-  }
-  # Settings for systemd-resolved (Nixpkgs 26.05 and later)
-  // (lib.optionalAttrs (lib.versionAtLeast lib.trivial.release "26.05") {
+
+    # Settings for systemd-resolved
     settings.Resolve = {
       DNSOverTLS = dnsovertls;
       DNSSEC = dnssec;
       FallbackDNS = builtins.concatStringsSep " " fallbackDns;
     };
-  })
-  # Settings for systemd-resolved (Nixpkgs prior to 26.05)
-  // (lib.optionalAttrs (lib.strings.versionOlder lib.trivial.release "26.05") {
-    inherit fallbackDns dnsovertls dnssec;
-  });
+  };
 
   # Let NetworkManager use systemd-resolved if it is enabled
   networking.networkmanager.dns = lib.mkIf config.networking.networkmanager.enable "systemd-resolved";

@@ -1,24 +1,13 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   imports = [
     ./gstreamer.nix
     ./ibus.nix
   ];
 
-  # For Nixpkgs prior to 25.11
-  services.xserver = lib.mkIf (lib.strings.versionOlder lib.trivial.release "25.11") {
-    # Enable X11 windowing system
-    enable = true;
-
-    # Enable GNOME desktop environment
-    displayManager.gdm.enable = true;
-    desktopManager.gnome.enable = true;
-  };
-
-  # For Nixpkgs 25.11 and later
   # Enable GNOME desktop environment
-  services.displayManager.gdm.enable = lib.mkIf (lib.strings.versionAtLeast lib.trivial.release "25.11") true;
-  services.desktopManager.gnome.enable = lib.mkIf (lib.strings.versionAtLeast lib.trivial.release "25.11") true;
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
 
   # Enable core services for GNOME
   services.gnome = {
