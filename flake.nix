@@ -42,9 +42,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Used for declaration of impermanent systems
-    impermanence.url = "github:nix-community/impermanence";
-
     # Declarative management of non-volatile system state
     preservation.url = "github:nix-community/preservation";
 
