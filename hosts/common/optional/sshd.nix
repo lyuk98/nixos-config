@@ -24,7 +24,7 @@
     ../../../home/lyuk98/id_ed25519.pub
   ];
 
-  # Preserve host keys if Impermanence is enabled
+  # Preserve host keys
   preservation.preserveAt."/persist" = lib.optionalAttrs config.services.openssh.enable {
     files = builtins.map (hostKey: {
       file = hostKey.path;
